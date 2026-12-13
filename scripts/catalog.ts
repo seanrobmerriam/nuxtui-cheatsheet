@@ -2,165 +2,165 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const groups = {
-  "data": [
-    "Accordion",
-    "Carousel",
-    "Chart",
-    "Empty",
-    "Marquee",
-    "ScrollArea",
-    "Table",
-    "Timeline",
-    "Tree",
-    "User"
+  'data': [
+    'Accordion',
+    'Carousel',
+    'Chart',
+    'Empty',
+    'Marquee',
+    'ScrollArea',
+    'Table',
+    'Timeline',
+    'Tree',
+    'User'
   ],
-  "element": [
-    "Alert",
-    "Avatar",
-    "AvatarGroup",
-    "Badge",
-    "Banner",
-    "Button",
-    "Calendar",
-    "Card",
-    "Chip",
-    "Collapsible",
-    "FieldGroup",
-    "Icon",
-    "Kbd",
-    "Progress",
-    "ProgressGroup",
-    "Separator",
-    "Skeleton",
-    "Toggle",
-    "ToggleGroup"
+  'element': [
+    'Alert',
+    'Avatar',
+    'AvatarGroup',
+    'Badge',
+    'Banner',
+    'Button',
+    'Calendar',
+    'Card',
+    'Chip',
+    'Collapsible',
+    'FieldGroup',
+    'Icon',
+    'Kbd',
+    'Progress',
+    'ProgressGroup',
+    'Separator',
+    'Skeleton',
+    'Toggle',
+    'ToggleGroup'
   ],
-  "layout": [
-    "App",
-    "Container",
-    "Error",
-    "Footer",
-    "Header",
-    "Main",
-    "Sidebar",
-    "Splitter",
-    "Theme"
+  'layout': [
+    'App',
+    'Container',
+    'Error',
+    'Footer',
+    'Header',
+    'Main',
+    'Sidebar',
+    'Splitter',
+    'Theme'
   ],
-  "page": [
-    "AuthForm",
-    "BlogPost",
-    "BlogPosts",
-    "ChangelogVersion",
-    "ChangelogVersions",
-    "Page",
-    "PageAnchors",
-    "PageAside",
-    "PageBody",
-    "PageCard",
-    "PageColumns",
-    "PageCTA",
-    "PageFeature",
-    "PageGrid",
-    "PageHeader",
-    "PageHero",
-    "PageLinks",
-    "PageList",
-    "PageLogos",
-    "PageSection",
-    "PricingPlan",
-    "PricingPlans",
-    "PricingTable"
+  'page': [
+    'AuthForm',
+    'BlogPost',
+    'BlogPosts',
+    'ChangelogVersion',
+    'ChangelogVersions',
+    'Page',
+    'PageAnchors',
+    'PageAside',
+    'PageBody',
+    'PageCard',
+    'PageColumns',
+    'PageCTA',
+    'PageFeature',
+    'PageGrid',
+    'PageHeader',
+    'PageHero',
+    'PageLinks',
+    'PageList',
+    'PageLogos',
+    'PageSection',
+    'PricingPlan',
+    'PricingPlans',
+    'PricingTable'
   ],
-  "navigation": [
-    "Breadcrumb",
-    "CommandPalette",
-    "FooterColumns",
-    "Link",
-    "NavigationMenu",
-    "Pagination",
-    "Stepper",
-    "Tabs"
+  'navigation': [
+    'Breadcrumb',
+    'CommandPalette',
+    'FooterColumns',
+    'Link',
+    'NavigationMenu',
+    'Pagination',
+    'Stepper',
+    'Tabs'
   ],
-  "chat": [
-    "ChatAttachment",
-    "ChatMessage",
-    "ChatMessages",
-    "ChatPalette",
-    "ChatPrompt",
-    "ChatPromptSubmit",
-    "ChatReasoning",
-    "ChatShimmer",
-    "ChatTool"
+  'chat': [
+    'ChatAttachment',
+    'ChatMessage',
+    'ChatMessages',
+    'ChatPalette',
+    'ChatPrompt',
+    'ChatPromptSubmit',
+    'ChatReasoning',
+    'ChatShimmer',
+    'ChatTool'
   ],
-  "form": [
-    "Checkbox",
-    "CheckboxGroup",
-    "ColorPicker",
-    "FileUpload",
-    "Form",
-    "FormField",
-    "Input",
-    "InputDate",
-    "InputMenu",
-    "InputNumber",
-    "InputRating",
-    "InputTags",
-    "InputTime",
-    "Listbox",
-    "PinInput",
-    "RadioGroup",
-    "Select",
-    "SelectMenu",
-    "Slider",
-    "Switch",
-    "Textarea"
+  'form': [
+    'Checkbox',
+    'CheckboxGroup',
+    'ColorPicker',
+    'FileUpload',
+    'Form',
+    'FormField',
+    'Input',
+    'InputDate',
+    'InputMenu',
+    'InputNumber',
+    'InputRating',
+    'InputTags',
+    'InputTime',
+    'Listbox',
+    'PinInput',
+    'RadioGroup',
+    'Select',
+    'SelectMenu',
+    'Slider',
+    'Switch',
+    'Textarea'
   ],
-  "color-mode": [
-    "ColorModeAvatar",
-    "ColorModeButton",
-    "ColorModeImage",
-    "ColorModeSelect",
-    "ColorModeSwitch"
+  'color-mode': [
+    'ColorModeAvatar',
+    'ColorModeButton',
+    'ColorModeImage',
+    'ColorModeSelect',
+    'ColorModeSwitch'
   ],
-  "content": [
-    "ContentNavigation",
-    "ContentSearch",
-    "ContentSearchButton",
-    "ContentSurround",
-    "ContentToc"
+  'content': [
+    'ContentNavigation',
+    'ContentSearch',
+    'ContentSearchButton',
+    'ContentSurround',
+    'ContentToc'
   ],
-  "overlay": [
-    "ContextMenu",
-    "Drawer",
-    "DropdownMenu",
-    "Modal",
-    "Popover",
-    "Slideover",
-    "Toast",
-    "Tooltip"
+  'overlay': [
+    'ContextMenu',
+    'Drawer',
+    'DropdownMenu',
+    'Modal',
+    'Popover',
+    'Slideover',
+    'Toast',
+    'Tooltip'
   ],
-  "dashboard": [
-    "DashboardGroup",
-    "DashboardNavbar",
-    "DashboardPanel",
-    "DashboardResizeHandle",
-    "DashboardSearch",
-    "DashboardSearchButton",
-    "DashboardSidebar",
-    "DashboardSidebarCollapse",
-    "DashboardSidebarToggle",
-    "DashboardToolbar"
+  'dashboard': [
+    'DashboardGroup',
+    'DashboardNavbar',
+    'DashboardPanel',
+    'DashboardResizeHandle',
+    'DashboardSearch',
+    'DashboardSearchButton',
+    'DashboardSidebar',
+    'DashboardSidebarCollapse',
+    'DashboardSidebarToggle',
+    'DashboardToolbar'
   ],
-  "editor": [
-    "Editor",
-    "EditorDragHandle",
-    "EditorEmojiMenu",
-    "EditorMentionMenu",
-    "EditorSuggestionMenu",
-    "EditorToolbar"
+  'editor': [
+    'Editor',
+    'EditorDragHandle',
+    'EditorEmojiMenu',
+    'EditorMentionMenu',
+    'EditorSuggestionMenu',
+    'EditorToolbar'
   ],
-  "i18n": [
-    "LocaleSelect"
+  'i18n': [
+    'LocaleSelect'
   ]
 }
 const root = 'node_modules/@nuxt/ui/dist/runtime/components'
@@ -176,11 +176,11 @@ for (const [category, names] of Object.entries(groups)) {
     const themePath = resolve('.nuxt/ui/' + slug + '.ts')
     const theme = existsSync(themePath) ? (await import(themePath)).default : {}
     const slotsType = types.split(new RegExp('(interface|type) ' + name + 'Slots'))[2]?.split('\n}')[0] || ''
-    const slots = new Set(Array.from(slotsType.matchAll(/^    '?([\w-]+)'?\?(?:\(|:)/gm), match => match[1]))
+    const slots = new Set(Array.from(slotsType.matchAll(/^ {4}'?([\w-]+)'?\?(?:\(|:)/gm), match => match[1]))
     for (const match of source.matchAll(/<slot\s+name="([^"]+)"/g)) slots.add(match[1])
     if (/<slot(?:\s+\/|\s*>)/.test(source)) slots.add('default')
     const props: Record<string, string[]> = {}
-    for (const [, key, type] of source.matchAll(/^  (\w+): \{ type: (.*?), required:/gm)) {
+    for (const [, key, type] of source.matchAll(/^ {2}(\w+): \{ type: (.*?), required:/gm)) {
       if (!key) continue
       const variant = theme.variants?.[key]
       const options = Object.keys(variant || {}).filter(v => v !== 'true' && v !== 'false')
