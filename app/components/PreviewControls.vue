@@ -2,7 +2,7 @@
 const props = defineProps<{ options: Record<string, string[]>, availableSlots: string[], defaults: Record<string, unknown> }>()
 const overrides = defineModel<Record<string, unknown>>('overrides', { required: true })
 const slots = defineModel<string[]>('slots', { required: true })
-const priority = ['orientation', 'reverse', 'variant', 'color', 'size', 'type', 'side', 'position', 'direction', 'layout', 'disabled', 'loading']
+const priority = ['orientation', 'reverse', 'variant', 'color', 'size', 'type', 'side', 'position', 'direction', 'layout', 'mode', 'contentType', 'role', 'status', 'granularity', 'disabled', 'loading']
 const keys = computed(() => Object.keys(props.options).filter(key => !/^on[A-Z]/.test(key)))
 const main = computed(() => priority.filter(key => props.options[key]?.length).slice(0, 4))
 const extra = computed(() => keys.value.filter(key => !main.value.includes(key)))

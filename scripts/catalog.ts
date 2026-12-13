@@ -164,6 +164,11 @@ const groups = {
   ]
 }
 const root = 'node_modules/@nuxt/ui/dist/runtime/components'
+// Wrappers forward visual options to another Nuxt UI component.
+const parentThemes: Record<string, string> = {
+  ColorModeAvatar: 'avatar', ColorModeSwitch: 'switch', ColorModeSelect: 'select-menu',
+  LocaleSelect: 'select-menu', ContentSearch: 'command-palette', Listbox: 'listbox'
+}
 const catalog = []
 const imports = []
 for (const [category, names] of Object.entries(groups)) {
@@ -173,18 +178,22 @@ for (const [category, names] of Object.entries(groups)) {
     if (!file) throw new Error(name)
     const source = readFileSync(file, 'utf8')
     const types = readFileSync(file + '.d.ts', 'utf8')
-    const themePath = resolve('.nuxt/ui/' + slug + '.ts')
+    const themeKey = source.match(/from "#build\/ui\/([^"]+)"/)?.[1] || slug
+    const themePath = resolve('.nuxt/ui/' + themeKey + '.ts')
+    const parent = parentThemes[name] || (/Button|Toggle|Pagination|ChatPromptSubmit|EditorToolbar|EditorDragHandle/.test(name) ? 'button' : '')
+    const inherited = parent ? (await import(resolve('.nuxt/ui/' + parent + '.ts'))).default.variants : {}
     const theme = existsSync(themePath) ? (await import(themePath)).default : {}
     const slotsType = types.split(new RegExp('(interface|type) ' + name + 'Slots'))[2]?.split('\n}')[0] || ''
     const slots = new Set(Array.from(slotsType.matchAll(/^ {4}'?([\w-]+)'?\?(?:\(|:)/gm), match => match[1]))
     for (const match of source.matchAll(/<slot\s+name="([^"]+)"/g)) slots.add(match[1])
     if (/<slot(?:\s+\/|\s*>)/.test(source)) slots.add('default')
+    const propTypes = types.split('interface ' + name + 'Props')[1]?.split('\n}')[0] || ''
     const props: Record<string, string[]> = {}
     for (const [, key, type] of source.matchAll(/^ {2}(\w+): \{ type: (.*?), required:/gm)) {
       if (!key) continue
-      const variant = theme.variants?.[key]
+      const variant = theme.variants?.[key] ?? inherited?.[key]
       const options = Object.keys(variant || {}).filter(v => v !== 'true' && v !== 'false')
-      const declaration = types.split('\n    ' + key + '?: ')[1]?.split(';')[0] || ''
+      const declaration = propTypes.split('\n    ' + key + '?: ')[1]?.split(';')[0] || ''
       const literals = /^'[^']+'( \| '[^']+')+$/.test(declaration) ? declaration.split(' | ').map(v => v.slice(1, -1)) : []
       if (options.length > 1) props[key] = options
       else if (literals.length) props[key] = literals
@@ -192,7 +201,24 @@ for (const [category, names] of Object.entries(groups)) {
       else if (key === 'as') props[key] = ['div', 'section', 'article', 'aside']
       else props[key] = []
     }
-    if (name === 'Input') props.type = ['text', 'email', 'password', 'search', 'number', 'tel', 'url', 'date', 'time', 'file']
+    for (const [, model = 'modelValue', type] of source.matchAll(/defineModel\((?:"(\w+)", )?\{ type: (\w+)/g)) {
+      props[model] = type === 'Boolean' ? ['true', 'false'] : []
+    }
+    if (name === 'Toggle') slots.add('leading').add('default').add('trailing')
+    if (props.mode && !props.mode.length) props.mode = name === 'Popover' ? ['click', 'hover'] : ['modal', 'slideover', 'drawer']
+    if (props.type && ['Accordion', 'ToggleGroup', 'ContentNavigation', 'NavigationMenu'].includes(name)) props.type = ['single', 'multiple']
+    if (props.type && (name.endsWith('Button') || name === 'Button' || name === 'Link' || name === 'ChatPromptSubmit')) props.type = ['button', 'submit', 'reset']
+    if (props.status && name.startsWith('Chat') && !props.status.length) props.status = ['ready', 'submitted', 'streaming', 'error']
+    if (name === 'Calendar') props.type = ['date', 'month', 'year']
+    if (name === 'ChatMessage') props.role = ['user', 'assistant', 'system']
+    if (name === 'Listbox') props.orientation = ['horizontal', 'vertical']
+    if (name === 'Carousel') props.align = ['start', 'center', 'end']
+    if (name === 'Editor') props.contentType = ['html', 'markdown', 'json']
+    if (name === 'InputDate') props.granularity = ['day', 'hour', 'minute', 'second']
+    if (name === 'InputTime') props.granularity = ['hour', 'minute', 'second']
+    if (name === 'PinInput') props.type = ['text', 'number']
+    if (name === 'Toast') props.type = ['foreground', 'background']
+    if (name === 'Input' || name === 'InputMenu') props.type = ['text', 'email', 'password', 'search', 'number', 'tel', 'url', 'date', 'time', 'file']
     if (props.activeColor && props.color) props.activeColor = props.color
     if (props.activeVariant && props.variant) props.activeVariant = props.variant
     if (name === 'Splitter') slots.add('panel-0').add('panel-1')

@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+import catalog from '../app/data/catalog.json' with { type: 'json' }
+
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await browser.newPage({ viewport: { width: 1340, height: 950 } })
+  page.setDefaultTimeout(8000)
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(page.url() + ' ' + error.message))
+  await page.goto(process.env.PREVIEW_URL || 'http://localhost:3000/', { waitUntil: 'networkidle' })
+  const preview = page.locator('#example')
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).first().click()
+  async function select(label: string, name: string) {
+    await page.locator('[aria-label="' + label + '"]:visible').first().click()
+    await page.getByRole('option', { name, exact: true }).click()
+  }
+
+  const hero = await preview.locator(':scope > [data-orientation=vertical]').elementHandle()
+  await select('orientation', 'horizontal')
+  await preview.locator(':scope > [data-orientation=horizontal]').waitFor()
+  assert.equal(await hero.evaluate(el => el.isConnected), false)
+  await select('reverse', 'true')
+  await select('Slots', 'top')
+  await page.keyboard.press('Escape')
+  await preview.locator('[data-example-slot=top]').waitFor({ state: 'detached' })
+  await click('Reset')
+  await preview.locator(':scope > [data-orientation=vertical] [data-example-slot=top]').waitFor()
+  await click('Section')
+  await select('orientation', 'horizontal')
+  await click('CTA')
+  await select('variant', 'soft')
+  const search = page.getByLabel('Find a component')
+  await search.fill('Button')
+  await click('Button')
+  await select('color', 'error')
+  await select('variant', 'outline')
+  await preview.locator('button.text-error').waitFor()
+  await search.fill('Modal')
+  await click('Modal')
+  await click('Open Modal')
+  await page.getByRole('dialog').waitFor()
+  await page.keyboard.press('Escape')
+  await search.clear()
+
+  for (const { slug, name } of catalog) {
+    await page.evaluate((hash) => {
+      location.hash = hash
+    }, slug)
+    await page.getByRole('link', { name: 'U' + name, exact: true }).waitFor()
+    await preview.locator(':scope > *').first().waitFor({ state: 'attached' })
+    assert.doesNotMatch(await preview.innerText(), /could not render/, name)
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await select('Component', 'Hero')
+  await preview.locator('[data-example-slot=top]').waitFor()
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth))
+  assert.deepEqual(errors, [])
+  console.log('Checked ' + catalog.length + ' previews and desktop and mobile controls.')
+} finally {
+  await browser.close()
+}

@@ -7,7 +7,10 @@ import { examples } from '~/data/examples'
 defineEmits<{ reload: [] }>()
 const props = defineProps<{ name: string, bindings: Record<string, unknown>, slots: string[] }>()
 const { name, bindings } = props
-const value = ref(bindings.modelValue)
+const value = ref(name === 'Editor' && bindings.contentType === 'json' && typeof bindings.modelValue === 'string'
+  ? { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Edit this text.' }] }] }
+  : bindings.modelValue)
+const sidebarOpen = ref(true)
 const isDashboard = name.startsWith('Dashboard')
 const isEditorTool = name.startsWith('Editor') && name !== 'Editor'
 const isSearch = ['DashboardSearch', 'ContentSearch'].includes(name)
@@ -45,7 +48,9 @@ for (const slot of props.slots) {
 }
 const Example = (attrs: Record<string, unknown>) => h(components[name]!, {
   ...bindings,
+  ...(name === 'Accordion' && bindings.type === 'multiple' && typeof bindings.defaultValue === 'string' && { defaultValue: [bindings.defaultValue] }),
   ...attrs,
+  ...(name === 'Sidebar' && { 'open': bindings.open ?? sidebarOpen.value, 'onUpdate:open': (open: boolean) => { sidebarOpen.value = open } }),
   ...('modelValue' in bindings && {
     'modelValue': value.value,
     'onUpdate:modelValue': (next: unknown) => { value.value = next }
@@ -78,6 +83,7 @@ const Example = (attrs: Record<string, unknown>) => h(components[name]!, {
     />
     <UDashboardSidebar
       v-if="name === 'DashboardSidebarCollapse' || name === 'DashboardSidebarToggle'"
+      class="min-h-64"
       collapsible
     >
       Library
@@ -85,6 +91,12 @@ const Example = (attrs: Record<string, unknown>) => h(components[name]!, {
     <Example />
   </UDashboardGroup>
   <template v-else>
+    <UButton
+      v-if="name === 'Sidebar'"
+      class="lg:hidden"
+      label="Open sidebar"
+      @click="sidebarOpen = true"
+    />
     <UContentSearchButton v-if="isSearch" />
     <UContentSearch
       v-if="isSearchButton"
