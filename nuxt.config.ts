@@ -9,9 +9,11 @@ export default defineNuxtConfig({
     enabled: true
   },
 
-  css: ['~/assets/css/main.css'],
+  css: ['~/styles/main.css'],
 
   ui: {
+    content: true,
+    prose: false,
     eslint: {
       rules: {
         'no-unknown-classes': 'error',

@@ -57,3 +57,24 @@
     --file-vue: #4ADE80;
   }
 }
+
+#example {
+  contain: layout paint;
+  grid-template-columns: minmax(0, 1fr);
+  background-image: radial-gradient(var(--ui-border) 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+}
+#example.wide > :first-child,
+#example > [data-slot="root"]:is([data-orientation], [role="group"]) {
+  @apply w-full;
+}
+#example.wide > [data-orientation] > [data-slot="container"] {
+  @apply py-8 gap-8;
+}
+.slot-marker {
+  @apply inline-flex items-center justify-center bg-primary/5 text-primary border border-dashed border-primary/50 rounded-md px-2 py-1 font-mono text-xs font-medium;
+}
+.slot-block {
+  @apply flex w-full min-h-16;
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--ui-primary) 6%, transparent) 5px 6px);
+}
