@@ -12,6 +12,8 @@ export default defineNuxtConfig({
   css: ['~/styles/main.css'],
 
   ui: {
+    content: true,
+    prose: false,
     eslint: {
       rules: {
         'no-unknown-classes': 'error',
