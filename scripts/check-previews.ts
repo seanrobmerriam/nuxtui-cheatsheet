@@ -35,7 +35,7 @@ try {
   await preview.locator(':scope > [data-orientation=horizontal]').waitFor()
   assert.equal(await hero.evaluate(el => el.isConnected), false)
   await select('reverse', 'true')
-  await select('Slots', 'top')
+  await select('Slots', 'Top Slot')
   await page.keyboard.press('Escape')
   await preview.locator('[data-example-slot=top]').waitFor({ state: 'detached' })
   await click('Reset')
@@ -61,13 +61,34 @@ try {
   await page.keyboard.press('Escape')
   await search.clear()
 
-  for (const { slug, name } of catalog) {
+  for (const { slug, name, slots } of catalog) {
     await page.evaluate((hash) => {
       location.hash = hash
     }, slug)
     await page.getByRole('link', { name: 'U' + name, exact: true }).waitFor()
     await preview.locator(':scope > *').first().waitFor({ state: 'attached' })
-    assert.doesNotMatch(await preview.innerText(), /could not render/, name)
+    assert.doesNotMatch(await preview.innerText(), /could not render|^#[-\w]+$/m, name)
+    for (const marker of await preview.locator('[data-example-slot]').all()) {
+      const slot = await marker.getAttribute('data-example-slot')
+      assert.equal(await marker.locator('code').textContent(), `<template #${slot}>`, name)
+      assert.match(await marker.innerText(), / Slot\s*<template #/, name)
+    }
+    if (slots.length) {
+      const picker = page.getByRole('combobox', { name: 'Slots', exact: true })
+      await picker.click()
+      const options = page.locator('#' + await picker.getAttribute('aria-controls')).getByRole('option')
+      await options.first().waitFor()
+      const labels = await options.evaluateAll(items => items.map(item => [
+        item.querySelector('[data-slot=itemLabel]')?.textContent,
+        item.querySelector('code')?.textContent
+      ]))
+      assert.deepEqual(labels, slots.map((slot) => {
+        const words = slot.split(/-|(?=[A-Z])/).map(word => word[0]!.toUpperCase() + word.slice(1))
+        return [words.join(' ') + ' Slot', `<template #${slot}>`]
+      }), name)
+      await page.keyboard.press('Escape')
+      await options.first().waitFor({ state: 'hidden' })
+    }
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await select('Component', 'Hero')
