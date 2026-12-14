@@ -72,7 +72,7 @@
   @apply py-8 gap-8;
 }
 .slot-marker {
-  @apply inline-flex items-center justify-center bg-elevated/50 text-default ring ring-default rounded-md px-2 py-1 font-mono text-xs font-medium;
+  @apply inline-flex max-w-full flex-col items-center justify-center gap-0.5 whitespace-normal wrap-anywhere text-center bg-elevated/50 text-default ring ring-default rounded-md px-2 py-1 text-sm;
 }
 .slot-block {
   @apply flex w-full min-h-16;
