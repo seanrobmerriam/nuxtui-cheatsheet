@@ -49,6 +49,7 @@ for (const slot of props.slots) {
       'variant': 'subtle',
       'class': 'w-full',
       'data-example-slot': slot,
+      'ui': { title: 'text-primary' },
       'title': title
     }, { description: syntax })
     continue
@@ -56,7 +57,7 @@ for (const slot of props.slots) {
   contentSlots[slot] = () => h('span', {
     'class': ['slot-marker', ['top', 'body', 'bottom', 'default', 'panel-0', 'panel-1'].includes(slot) && 'slot-block'],
     'data-example-slot': slot
-  }, [h('strong', { class: 'font-semibold' }, title), syntax()])
+  }, [h('strong', { class: 'font-semibold text-primary' }, title), syntax()])
 }
 const Example = (attrs: Record<string, unknown>) => h(components[name]!, {
   ...bindings,
