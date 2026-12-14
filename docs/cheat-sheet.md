@@ -11,3 +11,20 @@ Each change remounts the example. Reload preserves controls and Reset restores t
 - Update the public names in `scripts/catalog.ts` when upgrading Nuxt UI. Run `pnpm catalog` to regenerate the lazy imports and controls from the installed Vue files, declaration files and Nuxt themes. Review the diff for inherited and generic options.
 - Put sample values in `app/data/examples.ts` and component-specific children or providers in `app/components/PreviewExample.vue`.
 - Run `pnpm lint`, `pnpm typecheck` and `pnpm build`. Start `pnpm preview` and run `pnpm test:previews` in a second terminal with Chrome installed. Set `PREVIEW_URL` for another port.
+
+## GitHub Pages
+
+The repository uses GitHub Actions as its Pages source. The [CI workflow](../.github/workflows/ci.yml) runs lint, type checking and a static build on every push. Only main uploads the generated site from `.output/public` and deploys it. To redeploy, select **Actions → ci → Run workflow** and choose **main**.
+
+The project currently inherits the account domain at [seanmerriam.com/nuxtui-cheatsheet/](https://seanmerriam.com/nuxtui-cheatsheet/). The workflow sets `NUXT_APP_BASE_URL` from the repository name. Keep public asset URLs relative to the project path. Component links use hashes, so opening a link such as `#page-section` loads the same static HTML.
+
+To reproduce the [Nuxt GitHub Pages build](https://nuxt.com/deploy/github-pages) locally, run these commands from the repository root.
+
+```sh
+NUXT_APP_BASE_URL=/nuxtui-cheatsheet/ pnpm build:pages
+site=$(mktemp -d)
+cp -R .output/public "$site/nuxtui-cheatsheet"
+python3 -m http.server 3488 --bind 127.0.0.1 --directory "$site"
+```
+
+In a second terminal run `PREVIEW_URL=http://127.0.0.1:3488/nuxtui-cheatsheet/ pnpm test:previews`.

@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
     "test:previews": "node scripts/check-previews.ts",
-    "catalog": "nuxt prepare && node scripts/catalog.ts"
+    "catalog": "nuxt prepare && node scripts/catalog.ts",
+    "build:pages": "nuxt build --preset github_pages"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.161",
