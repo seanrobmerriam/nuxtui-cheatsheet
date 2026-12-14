@@ -1,5 +1,6 @@
 export default defineAppConfig({
   ui: {
+    colors: { primary: 'yellow' },
     banner: {
       slots: {
         root: [
@@ -18,7 +19,10 @@ export default defineAppConfig({
       variants: {
         color: {
           primary: {
-            root: 'bg-primary'
+            root: 'bg-primary',
+            title: 'text-neutral-950',
+            icon: 'text-neutral-950',
+            close: 'text-neutral-950'
           },
           secondary: {
             root: 'bg-secondary'
