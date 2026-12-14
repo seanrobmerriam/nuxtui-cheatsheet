@@ -36,5 +36,10 @@ export default defineNuxtConfig({
         braceStyle: '1tbs'
       }
     }
+  },
+
+  // GitHub Pages has no server endpoint for icons used in the example data.
+  icon: {
+    clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}'] } }
   }
 })

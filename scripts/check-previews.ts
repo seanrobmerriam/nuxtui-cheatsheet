@@ -8,7 +8,13 @@ try {
   page.setDefaultTimeout(8000)
   const errors: string[] = []
   page.on('pageerror', error => errors.push(page.url() + ' ' + error.message))
-  await page.goto(process.env.PREVIEW_URL || 'http://localhost:3000/', { waitUntil: 'networkidle' })
+  const url = process.env.PREVIEW_URL || 'http://localhost:3000/'
+  page.on('response', (response) => {
+    if (response.status() >= 400 && new URL(response.url()).origin === new URL(url).origin) {
+      errors.push(response.status() + ' ' + response.url())
+    }
+  })
+  await page.goto(url, { waitUntil: 'networkidle' })
   const preview = page.locator('#example')
   const click = (name: string) => page.getByRole('button', { name, exact: true }).first().click()
   async function select(label: string, name: string) {

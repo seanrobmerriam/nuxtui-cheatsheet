@@ -2,7 +2,10 @@
 import catalog from '~/data/catalog.json'
 import { examples, initialSlots } from '~/data/examples'
 
-useHead({ htmlAttrs: { lang: 'en' } })
+useHead({
+  htmlAttrs: { lang: 'en' },
+  link: [{ rel: 'icon', href: './favicon.ico' }]
+})
 const entries = catalog.map(item => ({
   ...item,
   props: item.props as unknown as Record<string, string[]>,
