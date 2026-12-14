@@ -16,15 +16,13 @@ Each change remounts the example. Reload preserves controls and Reset restores t
 
 The repository uses GitHub Actions as its Pages source. The [CI workflow](../.github/workflows/ci.yml) runs lint, type checking and a static build on every push. Only main uploads the generated site from `.output/public` and deploys it. To redeploy, select **Actions → ci → Run workflow** and choose **main**.
 
-The project currently inherits the account domain at [seanmerriam.com/nuxtui-cheatsheet/](https://seanmerriam.com/nuxtui-cheatsheet/). The workflow sets `NUXT_APP_BASE_URL` from the repository name. Keep public asset URLs relative to the project path. Component links use hashes, so opening a link such as `#page-section` loads the same static HTML.
+The site uses [nuxtui.fyi](https://nuxtui.fyi/). Keep `NUXT_APP_BASE_URL` set to `/` while the repository has its own custom domain. If the site moves back to the account's project URL, restore `/nuxtui-cheatsheet/` before deploying. Component links use hashes, so opening a link such as `#page-section` loads the same static HTML.
 
 To reproduce the [Nuxt GitHub Pages build](https://nuxt.com/deploy/github-pages) locally, run these commands from the repository root.
 
 ```sh
-NUXT_APP_BASE_URL=/nuxtui-cheatsheet/ pnpm build:pages
-site=$(mktemp -d)
-cp -R .output/public "$site/nuxtui-cheatsheet"
-python3 -m http.server 3488 --bind 127.0.0.1 --directory "$site"
+NUXT_APP_BASE_URL=/ pnpm build:pages
+python3 -m http.server 3488 --bind 127.0.0.1 --directory .output/public
 ```
 
-In a second terminal run `PREVIEW_URL=http://127.0.0.1:3488/nuxtui-cheatsheet/ pnpm test:previews`.
+In a second terminal run `PREVIEW_URL=http://127.0.0.1:3488/ pnpm test:previews`.
