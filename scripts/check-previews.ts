@@ -61,6 +61,8 @@ try {
   await page.keyboard.press('Escape')
   await search.clear()
 
+  // Skip menu transitions during the full catalog pass.
+  await page.addStyleTag({ content: '[role="listbox"] { animation: none !important }' })
   for (const { slug, name, slots } of catalog) {
     await page.evaluate((hash) => {
       location.hash = hash
@@ -74,7 +76,7 @@ try {
       assert.match(await marker.innerText(), / Slot\s*<template #/, name)
     }
     if (slots.length) {
-      const picker = page.getByRole('combobox', { name: 'Slots', exact: true })
+      const picker = page.locator('[aria-label="Slots"][role="combobox"]')
       await picker.click()
       const options = page.locator('#' + await picker.getAttribute('aria-controls')).getByRole('option')
       await options.first().waitFor()
