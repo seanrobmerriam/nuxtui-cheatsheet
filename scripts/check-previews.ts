@@ -22,6 +22,14 @@ try {
     await page.getByRole('option', { name, exact: true }).click()
   }
 
+  async function checkSlot(slot: string, title: string) {
+    const marker = preview.locator(`[data-example-slot="${slot}"]`).first()
+    const label = marker.getByText(title, { exact: true })
+    const syntax = marker.locator('code')
+    assert.equal(await syntax.textContent(), `<template #${slot}>`)
+    assert.ok((await label.boundingBox())!.y < (await syntax.boundingBox())!.y)
+  }
+  await checkSlot('top', 'Top Slot')
   const hero = await preview.locator(':scope > [data-orientation=vertical]').elementHandle()
   await select('orientation', 'horizontal')
   await preview.locator(':scope > [data-orientation=horizontal]').waitFor()
@@ -32,6 +40,10 @@ try {
   await preview.locator('[data-example-slot=top]').waitFor({ state: 'detached' })
   await click('Reset')
   await preview.locator(':scope > [data-orientation=vertical] [data-example-slot=top]').waitFor()
+  await click('Page')
+  await checkSlot('left', 'Left Slot')
+  await checkSlot('default', 'Default Slot')
+  await checkSlot('right', 'Right Slot')
   await click('Section')
   await select('orientation', 'horizontal')
   await click('CTA')
