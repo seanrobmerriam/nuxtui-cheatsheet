@@ -42,22 +42,22 @@ if (['Modal', 'Slideover', 'Drawer', 'Popover', 'Tooltip', 'ContextMenu', 'Dropd
 if (name === 'Carousel') contentSlots.default = ({ index }) => h(UPageCard, { title: 'Slide ' + (Number(index) + 1) })
 const useSlotCards = ['PageHero', 'PageSection', 'PageCTA'].includes(name)
 for (const slot of props.slots) {
-  const title = slot.replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('-', ' ').replace(/\b\w/g, letter => letter.toUpperCase()) + ' Slot'
-  const syntax = () => h('code', { class: 'text-xs font-normal text-muted' }, `<template #${slot}>`)
+  const { label, description } = slotLabel(slot)
+  const syntax = () => h('code', { class: 'text-xs font-normal text-muted' }, description)
   if (useSlotCards && ['top', 'body', 'default', 'bottom'].includes(slot)) {
     contentSlots[slot] = () => h(UCard, {
       'variant': 'subtle',
       'class': 'w-full',
       'data-example-slot': slot,
       'ui': { title: 'text-primary' },
-      'title': title
+      'title': label
     }, { description: syntax })
     continue
   }
   contentSlots[slot] = () => h('span', {
     'class': ['slot-marker', ['top', 'body', 'bottom', 'default', 'panel-0', 'panel-1'].includes(slot) && 'slot-block'],
     'data-example-slot': slot
-  }, [h('strong', { class: 'font-semibold text-primary' }, title), syntax()])
+  }, [h('strong', { class: 'font-semibold text-primary' }, label), syntax()])
 }
 const Example = (attrs: Record<string, unknown>) => h(components[name]!, {
   ...bindings,
