@@ -2,6 +2,7 @@
 const props = defineProps<{ options: Record<string, string[]>, availableSlots: string[], defaults: Record<string, unknown> }>()
 const overrides = defineModel<Record<string, unknown>>('overrides', { required: true })
 const slots = defineModel<string[]>('slots', { required: true })
+const slotItems = computed(() => props.availableSlots.map(slotLabel))
 const priority = ['orientation', 'reverse', 'variant', 'color', 'size', 'type', 'side', 'position', 'direction', 'layout', 'mode', 'contentType', 'role', 'status', 'granularity', 'disabled', 'loading']
 const keys = computed(() => Object.keys(props.options).filter(key => !/^on[A-Z]/.test(key)))
 const main = computed(() => priority.filter(key => props.options[key]?.length).slice(0, 4))
@@ -67,11 +68,20 @@ function apply() {
         v-model="slots"
         multiple
         aria-label="Slots"
-        :items="availableSlots"
+        value-key="value"
+        :items="slotItems"
+        :ui="{
+          content: 'w-72 max-w-[calc(100vw-2rem)]',
+          itemLabel: 'text-primary font-semibold',
+          itemDescription: 'whitespace-normal wrap-anywhere'
+        }"
         class="w-35"
       >
         <template #default>
           {{ slots.length }} selected
+        </template>
+        <template #item-description="{ item }">
+          <code class="text-xs">{{ item.description }}</code>
         </template>
       </USelect>
     </UFormField>
