@@ -41,7 +41,8 @@ jobs:
       - name: Build GitHub Pages site
         run: pnpm build:pages
         env:
-          NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
+          # nuxtui.fyi serves this repository at the domain root.
+          NUXT_APP_BASE_URL: /
 
       - name: Upload static site
         if: github.ref == 'refs/heads/main'
