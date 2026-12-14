@@ -77,3 +77,12 @@
 .slot-block {
   @apply flex w-full min-h-16;
 }
+
+/* Keep yellow fills bright and use a darker shade for text on light surfaces. */
+:root:not(.dark) .text-primary {
+  color: var(--ui-color-primary-700);
+}
+
+.bg-primary.text-inverted {
+  color: var(--ui-color-neutral-950);
+}

@@ -2,6 +2,7 @@
 // `--ui-primary` resolves to the 500 shade in light and the 400 shade in dark,
 // so each swatch carries both and shows the colour it would actually apply.
 const colors = [
+  { name: 'yellow', light: '#F0B100', dark: '#FDC700' },
   { name: 'green', light: '#00C16A', dark: '#00DC82' },
   { name: 'blue', light: '#2B7FFF', dark: '#50A2FF' },
   { name: 'violet', light: '#8E51FF', dark: '#A684FF' },
