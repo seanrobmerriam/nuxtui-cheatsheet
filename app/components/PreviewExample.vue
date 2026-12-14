@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { VNodeChild } from 'vue'
-import { UButton, UPageCard, UAvatar, UBadge, UChatPrompt, UPricingPlan, UBlogPost, UChangelogVersion } from '#components'
+import { UButton, UCard, UPageCard, UAvatar, UBadge, UChatPrompt, UPricingPlan, UBlogPost, UChangelogVersion } from '#components'
 import { components } from '~/data/components'
 import { examples } from '~/data/examples'
 
@@ -40,7 +40,18 @@ if (['Modal', 'Slideover', 'Drawer', 'Popover', 'Tooltip', 'ContextMenu', 'Dropd
   contentSlots.default = () => h(UButton, { label: trigger })
 }
 if (name === 'Carousel') contentSlots.default = ({ index }) => h(UPageCard, { title: 'Slide ' + (Number(index) + 1) })
+const useSlotCards = ['PageHero', 'PageSection', 'PageCTA'].includes(name)
 for (const slot of props.slots) {
+  if (useSlotCards && ['top', 'body', 'default', 'bottom'].includes(slot)) {
+    contentSlots[slot] = () => h(UCard, {
+      'variant': 'subtle',
+      'class': 'w-full',
+      'data-example-slot': slot,
+      'title': slot.charAt(0).toUpperCase() + slot.slice(1) + ' Slot',
+      'description': 'This is the ' + slot + ' slot.'
+    })
+    continue
+  }
   contentSlots[slot] = () => h('span', {
     'class': ['slot-marker', ['top', 'body', 'bottom', 'default', 'panel-0', 'panel-1'].includes(slot) && 'slot-block'],
     'data-example-slot': slot
